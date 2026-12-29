@@ -3868,31 +3868,36 @@ function initTurnPad(){
  window.addEventListener('pointermove',e=>{
    if(e.pointerType==='mouse'&&touchActive)useTouch(false)
  },true)
- let frame=0,held=null
- function stop(){cancelAnimationFrame(frame);held=null}
- const directions=[[0,1],[-1,0],[1,0],[0,-1]]
- pad.querySelectorAll("button").forEach((button,i)=>{
-   button.addEventListener("pointerdown",e=>{
-     if(held!==null||e.button!==0)return
-     e.preventDefault()
-     held=e.pointerId
-     button.setPointerCapture(held)
-     const [x,y]=directions[i]
-     let last=performance.now()-16
-     k2=-1
-     for(const el of h9("views").children)el.classList.remove("on")
-     function turn(now){
-       const step=Math.min(50,Math.max(0,now-last))*.00055
-       last=now
-       V9._rotateLeft(x*step)
-       V9._rotateUp(y*step)
-       V9.update()
-       frame=requestAnimationFrame(turn)
-     }
-     turn(performance.now())
-   })
-   for(const event of ["pointerup","pointercancel","lostpointercapture"])button.addEventListener(event,e=>{if(held===e.pointerId)stop()})
+ let frame=0,held=null,last=0,x=0,y=0
+ function stop(){
+   cancelAnimationFrame(frame);held=null
+   pad.classList.remove('held')
+   pad.style.removeProperty('--x');pad.style.removeProperty('--y')
+ }
+ function steer(e){
+   const r=pad.getBoundingClientRect(),radius=r.width/2
+   const dx=e.clientX-r.left-radius,dy=e.clientY-r.top-radius
+   const d=Math.hypot(dx,dy),amount=Math.min(1,d/(radius*.8)),speed=Math.max(0,(amount-.12)/.88)
+   x=dx/(d||1)*speed;y=dy/(d||1)*speed
+   pad.style.setProperty('--x',dx/(d||1)*amount*radius*.34+'px')
+   pad.style.setProperty('--y',dy/(d||1)*amount*radius*.34+'px')
+ }
+ function turn(now){
+   const step=Math.min(50,Math.max(0,now-last))*.00055
+   last=now
+   if(x||y){
+     if(k2>=0){k2=-1;for(const el of h9('views').children)el.classList.remove('on')}
+     V9._rotateLeft(x*step);V9._rotateUp(-y*step);V9.update()
+   }
+   frame=requestAnimationFrame(turn)
+ }
+ pad.addEventListener('pointerdown',e=>{
+   if(held!==null||e.button!==0)return
+   e.preventDefault();held=e.pointerId;pad.setPointerCapture(held);pad.classList.add('held')
+   steer(e);last=performance.now()-16;turn(performance.now())
  })
+ pad.addEventListener('pointermove',e=>{if(e.pointerId===held)steer(e)})
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(event,e=>{if(e.pointerId===held)stop()})
  pad.addEventListener("contextmenu",e=>e.preventDefault())
  window.addEventListener("blur",stop)
  document.addEventListener("visibilitychange",stop)

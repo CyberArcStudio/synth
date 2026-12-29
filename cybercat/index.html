@@ -82,23 +82,28 @@ header #coats button.on{background:#fff1d4;box-shadow:0 1px 5px #6e41142a}
 
 #turn-pad{display:none}
 @media(any-pointer:coarse){
- #turn-pad{--unit:clamp(29px,8vw,36px);position:fixed;left:var(--edge,4%);bottom:calc(var(--low,4dvh) + 106px + 2 * var(--row,34px));display:grid;grid-template:repeat(3,var(--unit))/repeat(3,var(--unit));z-index:3;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
- #turn-pad button,#turn-pad i{background:#39261edb;display:grid;place-items:center;padding:0;margin:0;border:none;border-radius:0;min-width:0;touch-action:none}
- #turn-pad button{color:#ffebc7;font-size:13px;line-height:1}
- #turn-pad button:active{background:#18100d;color:white}
- #turn-pad button:nth-child(1){grid-area:1/2;border-radius:6px 6px 0 0}
- #turn-pad button:nth-child(2){grid-area:2/1;border-radius:6px 0 0 6px}
- #turn-pad button:nth-child(3){grid-area:2/3;border-radius:0 6px 6px 0}
- #turn-pad button:nth-child(4){grid-area:3/2;border-radius:0 0 6px 6px}
- #turn-pad i{grid-area:2/2;width:auto;height:auto}
- #turn-pad i:after{content:"";border-radius:50%;background:#26181066;width:42%;height:42%;box-shadow:inset 0 1px 2px #170d0866,0 1px #ffefcb44}
+ #turn-pad{
+  display:grid;place-items:center;position:fixed;z-index:3;
+  left:var(--edge,4%);bottom:calc(var(--low,4dvh) + 2 * var(--row,34px) + 86px);
+  width:clamp(62px,17vw,80px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 51%,#111114 49%,#060608 57%,#39393e 60%,#1b1b1f 64%,#37373b 67%,#252529 69%);
+  box-shadow:0 2px 4px #50270933,inset 0 1px 1px #ffffff36,inset 0 -2px 2px #0008;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+ }
+ #turn-pad::before{content:"";position:absolute;inset:9%;border-radius:50%;box-shadow:inset 0 3px 6px #000c,0 1px 1px #ffffff45}
+ #turn-pad i{
+  display:block;margin:0;width:69%;height:69%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at 55% 36%,#29292e 14%,#393940 51%,#505057 62%,#28282e 67%,#151518 72%);
+  box-shadow:0 4px 5px #000c,0 0 0 1px #111,inset 0 1px 2px #ffffff72,inset 0 -3px 3px #0009;
+  transform:translate(var(--x,0px),var(--y,0px));transition:transform .13s ease-out
+ }
+ #turn-pad.held i{transition:none}
 }
-@media(orientation:landscape) and (max-height:550px){#turn-pad{bottom:48px;--unit:28px}}
-
+@media(orientation:landscape) and (max-height:550px){#turn-pad{bottom:48px;width:60px}}
 html:not(.cat-touch) #turn-pad,html:not(.cat-touch) #rope-toggle{display:none}
 @media(max-width:760px) and (orientation:portrait){html:not(.cat-touch) #modes{width:calc(100% - 2 * var(--edge))}}
 </style><header><div><h1>陳皮</h1></div><nav id="clips"><button>散步</button><button>直立</button><button class="on">奔跑</button><button>发神经</button></nav><div id="coats"><button class="on"><i></i>陳皮</button><button><i></i>哆啦A夢</button><button><i></i>喪彪</button></div></header>
 <nav id="steps" hidden><strong>直立步态</strong><button><span>01</span>修改前</button><button><span>02</span>上版修正</button><button class="on"><span>03</span>昂首大步</button></nav><div id="msg">加载模型中…</div>
-<aside id="eye"><button class="on" id="travel">点击行走 · 开</button><button id="home">回到中心</button><button id="follow" class="on">联动跟随 · 开</button><button id="zoom">眼部特写</button></aside><span id="prev" hidden>历史版本 · 无独立眼骨</span><nav id="modes"><button class="on">模型</button><button>叠加</button><button>骨架</button><button>网格</button></nav><button type="button" id="rope-toggle" aria-pressed="false">逗猫绳 · 关</button><div id="turn-pad" role="group" aria-label="旋转视角"><button aria-label="向上转">▲</button><button aria-label="向左转">◀</button><button aria-label="向右转">▶</button><button aria-label="向下转">▼</button><i aria-hidden="true"></i></div><footer><div class="sub"><span id="legend">奔跑 · 20 帧</span><span class="hint">移动看向 · 单击前往 · 右键拖动旋转</span><nav id="views"><button class="on">斜视</button><button>侧面</button><button>正面</button><button>俯视</button></nav></div>
-</footer><script src="./assets/app-e3bee2ec7e.js?v=81-pad"></script><a class="exit-mark" href="../" aria-label="synth" draggable="false"><img src="../assets/exit-right.svg" alt="" draggable="false"><span aria-hidden="true"><svg viewBox="0 0 120 60" preserveAspectRatio="none"><defs><mask id="synth-cut" mask-type="luminance"><rect width="120" height="60" fill="white"/><text x="2" y="50" textLength="94" lengthAdjust="spacingAndGlyphs" fill="black">SYNTH</text></mask></defs><rect width="120" height="60" fill="black" mask="url(#synth-cut)"/></svg></span></a><script src="../assets/exit-tap.js"></script><script src="../assets/synth-exit.js"></script>
+<aside id="eye"><button class="on" id="travel">点击行走 · 开</button><button id="home">回到中心</button><button id="follow" class="on">联动跟随 · 开</button><button id="zoom">眼部特写</button></aside><span id="prev" hidden>历史版本 · 无独立眼骨</span><nav id="modes"><button class="on">模型</button><button>叠加</button><button>骨架</button><button>网格</button></nav><button type="button" id="rope-toggle" aria-pressed="false">逗猫绳 · 关</button><div id="turn-pad" role="group" aria-label="拖动摇杆旋转视角"><i></i></div><footer><div class="sub"><span id="legend">奔跑 · 20 帧</span><span class="hint">移动看向 · 单击前往 · 右键拖动旋转</span><nav id="views"><button class="on">斜视</button><button>侧面</button><button>正面</button><button>俯视</button></nav></div>
+</footer><script src="./assets/app-e3bee2ec7e.js?v=82-stick"></script><a class="exit-mark" href="../" aria-label="synth" draggable="false"><img src="../assets/exit-right.svg" alt="" draggable="false"><span aria-hidden="true"><svg viewBox="0 0 120 60" preserveAspectRatio="none"><defs><mask id="synth-cut" mask-type="luminance"><rect width="120" height="60" fill="white"/><text x="2" y="50" textLength="94" lengthAdjust="spacingAndGlyphs" fill="black">SYNTH</text></mask></defs><rect width="120" height="60" fill="black" mask="url(#synth-cut)"/></svg></span></a><script src="../assets/exit-tap.js"></script><script src="../assets/synth-exit.js"></script>
 </html>
