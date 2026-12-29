@@ -36,7 +36,12 @@ header h1:is(:hover,:focus-visible)+.tagline{clip-path:inset(0);opacity:1;transf
  @keyframes arrow-fade{0%,50%,100%{opacity:1}75%{opacity:0}}
 }
 </style><body><script>
-if(new URLSearchParams(location.search).get('from')==='portal'){
+const white=Number(new URLSearchParams(location.search).get('white'))
+if(white){
+ history.replaceState(null,'',location.pathname)
+ document.body.style.animationDelay=Math.max(0,500-(Date.now()-white))+'ms'
+}
+if(white||new URLSearchParams(location.search).get('from')==='portal'){
  document.body.classList.add('via-portal')
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
    document.body.classList.add('arriving')
