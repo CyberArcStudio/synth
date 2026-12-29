@@ -1,4 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>synth</title>
+<style>
+.exit-mark.exit-open{padding-right:var(--gap)}
+@media(max-width:760px),(hover:none){.exit-mark:not(.exit-open):hover:not(:focus-visible){padding-right:0}}
+</style>
 <style>html{-webkit-tap-highlight-color:transparent}</style><base target="_top">
 <style>
 @font-face{font-family:Jost;src:url(fonts/jost-variable.woff2)}@font-face{font-family:Code;src:url(fonts/google-sans-code-regular.ttf)}
@@ -36,15 +40,22 @@ header h1:is(:hover,:focus-visible)+.tagline{clip-path:inset(0);opacity:1;transf
  .exit-mark::before{animation:arrow-fade 4s ease-in-out infinite}
  @keyframes arrow-fade{0%,50%,100%{opacity:1}75%{opacity:0}}
 }
+@media(max-aspect-ratio:4/5){
+ nav{display:block;position:absolute;inset:0;margin:0;--model:min(36.6vw,21.5svh)}
+ nav a{position:absolute;width:var(--model);height:var(--model);padding:0;margin:calc(var(--model) / -2) 0 0 calc(var(--model) / -2)}
+ nav a:first-child{left:34.9%;top:61.5%}
+ nav a:last-child{left:72.6%;top:36.5%}
+ nav canvas{width:100%;margin:0}
+}
 </style><body><script>
 const white=Number(new URLSearchParams(location.search).get('white'))
 if(white)history.replaceState(null,'',location.pathname)
 </script><header><h1 tabindex="0">synth</h1><span class="tagline">Digital synthesis &amp; experimentation</span></header><main>
-<nav><a href="./location/" draggable="false"><canvas id="earth"></canvas><span><b>Location</b></span></a><a href="./cybercat/" draggable="false"><canvas id="cat"></canvas><span><b>CyberCat</b></span></a></nav></main><a class="exit-mark" href="../Portal/" aria-label="Portal" draggable="false"><img src="assets/exit-right.svg" alt="" draggable="false"><span aria-hidden="true"><svg viewBox="0 0 120 60" preserveAspectRatio="none"><defs><mask id="portal-cut" mask-type="luminance"><rect width="120" height="60" fill="white"/><text x="1" y="50" textLength="104" lengthAdjust="spacingAndGlyphs" fill="black">PORTAL</text></mask></defs><rect width="120" height="60" fill="#1a814c" mask="url(#portal-cut)"/></svg></span></a><div id="synth-progress" role="progressbar" aria-label="synth" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="position:fixed;inset:0;display:grid;place-items:center;background:white;z-index:2147483647;color:#555;font:14px Code,monospace">0%</div>
+<nav><a href="./location/" draggable="false"><canvas id="earth"></canvas><span><b>Location</b></span></a><a href="./cybercat/" draggable="false"><canvas id="cat"></canvas><span><b>CyberCat</b></span></a></nav></main><a class="exit-mark" href="../Portal/" aria-label="Portal" draggable="false"><img src="assets/exit-right.svg" alt="" draggable="false"><span aria-hidden="true"><svg viewBox="0 0 120 60" preserveAspectRatio="none"><defs><mask id="portal-cut" mask-type="luminance"><rect width="120" height="60" fill="white"/><text x="1" y="50" textLength="104" lengthAdjust="spacingAndGlyphs" fill="black">PORTAL</text></mask></defs><rect width="120" height="60" fill="#1a814c" mask="url(#portal-cut)"/></svg></span></a><script src="assets/exit-tap.js"></script><div id="synth-progress" role="progressbar" aria-label="synth" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="position:fixed;inset:0;display:grid;place-items:center;background:white;z-index:2147483647;color:#555;font:14px Code,monospace">0%</div>
 <script>
 (()=>{
  const panel=document.getElementById('synth-progress')
- const src='preview.js'
+ const src='preview.js?v=73-touch'
  const painted=new Set()
  let progress=0
  function update(value){
@@ -65,7 +76,7 @@ if(white)history.replaceState(null,'',location.pathname)
    const reader=response.body.getReader(),chunks=[]
    let bytes=0
    // Transfer of the bundled models accounts for 80%, each painted model for 10%.
-   const size=Number(response.headers.get('X-Decoded-Content-Length'))||9741884
+   const size=Number(response.headers.get('X-Decoded-Content-Length'))||9742080
    for(;;){
      const {value,done}=await reader.read()
      if(done)break
