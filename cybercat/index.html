@@ -18,8 +18,57 @@ h1,small,.sub,#views button{color:#53280e}#views button.on{background:#50270722;
 @media(max-width:940px){#eye #coats button{font-size:11px;padding:4px 1px}#coats i{width:10px;height:10px;margin-right:0}}
 @media(max-width:350px){#coats i{display:none}}
 </style>
-<header><div><small>MOTION STUDY</small><h1>CyberCat</h1></div><nav id="clips"><button class="on">四足行走</button><button>直立行走</button><button>四足奔跑</button><button>发神经</button></nav><nav id="modes"><button class="on">模型</button><button>骨架叠加</button><button>仅骨架</button><button>网格</button></nav></header>
+<style id="phone-layout">@media(max-width:760px) and (orientation:portrait){
+ body{--edge:clamp(12px,4vw,24px);--low:max(4dvh,18px,env(safe-area-inset-bottom));--row:clamp(30px,5dvh,38px);--ink:#432612;--tint:#65350d19}
+ header{top:max(16px,env(safe-area-inset-top));left:var(--edge);right:var(--edge);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+ header h1{white-space:nowrap;font-size:23px;margin:3px 0 0}
+ #modes,#clips,#views,#eye #coats{background:var(--tint);border:0;border-radius:10px;display:flex;padding:3px;gap:2px}
+ #modes{margin:0;justify-self:end}
+ #clips{grid-column:1/-1;width:100%}
+ #modes button,#clips button,#views button,#eye #coats button{flex:1;padding:0 6px;min-height:calc(var(--row) - 4px);font-size:clamp(11px,3vw,13px);font-weight:500;color:var(--ink);background:transparent;border-radius:7px}
+ #modes button.on,#clips button.on,#views button.on,#eye #coats button.on{background:#fff1d4;color:var(--ink);box-shadow:0 1px 4px #59340c21}
+ #steps:not([hidden]){display:flex;top:calc(max(16px,env(safe-area-inset-top)) + var(--row) + 62px);width:calc(100% - 2 * var(--edge));gap:5px}
+ #steps button{flex:1;text-align:center;font-size:11px;padding:7px 0}
+ #eye:not([hidden]){display:grid;left:var(--edge);right:var(--edge);top:auto;bottom:calc(var(--low) + 46px);transform:none;width:auto;min-width:0;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+ #eye #coats{grid-column:1/-1;order:0}
+ #eye #coats button{font-size:12px}
+ #eye button,#eye summary{padding:0 2px;min-height:var(--row);display:flex;justify-content:center;align-items:center;font-size:clamp(11px,3vw,13px)}
+ #travel,#home,#follow,#eye #zoom{grid-column:span 3;order:1;font-size:clamp(10px,2.78vw,12px);padding:0}
+ 
+ #eye summary::-webkit-details-marker{display:none}
+ #eye summary:after{content:'＋';margin-left:6px}
+ #eye details[open] summary:after{content:'−'}
+ #adjust{top:auto;bottom:calc(100% + 6px);right:0;width:min(245px,100%);padding:14px;max-height:45dvh;overflow:auto}
+ body:has(#clips) footer{left:var(--edge);right:calc(var(--edge) + 68px);bottom:var(--low);top:auto}
+ #views{width:100%;min-height:32px}
+ #views button{padding:0 1px;font-size:11px}
+ body:has(#clips):has(.exit-open) footer{right:138px}
+ #prev{top:auto;bottom:calc(var(--low) + 54px);right:var(--edge);transform:none}
+ .exit-mark{bottom:var(--low)}
+}
+@media(max-width:365px) and (orientation:portrait){
+ header{gap:9px}header h1{font-size:19px}
+ #modes button{font-size:10px;padding:0 4px}
+}
+@media(max-width:940px),(pointer:coarse) and (max-height:550px){#legend{display:none}}header #coats{display:flex;align-items:center;gap:2px;background:#41210e22;padding:3px;border-radius:10px;pointer-events:auto}
+header #coats button{display:flex;align-items:center;justify-content:center;flex:1;gap:4px;color:#432717;background:none;padding:8px 10px;font-size:13px}
+header #coats button.on{background:#fff1d4;box-shadow:0 1px 5px #6e41142a}
+#modes{margin:0;position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(4% + 48px)}
+@media(max-width:940px){
+ header #coats{justify-self:end;margin-left:auto}
+ header #coats button{font-size:clamp(11px,3vw,12px);padding:0 clamp(4px,1.6vw,8px);min-height:calc(var(--row,34px) - 4px)}
+}
+@media(max-width:760px) and (orientation:portrait){
+ #modes{width:calc(100% - 2 * var(--edge));left:var(--edge);right:var(--edge);bottom:calc(var(--low) + 52px + var(--row));transform:none}
+ #modes button{padding:0 2px}
+ #eye:not([hidden]){grid-template-rows:var(--row)}
+ #eye[hidden]~#modes{bottom:calc(var(--low) + 46px)}
+ #prev{bottom:calc(var(--low) + 94px)}
+}
+@media(max-width:365px){header #coats button{gap:2px;padding:0 3px}}
+@media(max-height:550px) and (orientation:landscape){#modes{bottom:42px}#modes button{padding:5px;font-size:11px}}
+</style><header><div><h1>陳皮</h1></div><nav id="clips"><button class="on">四足行走</button><button>直立行走</button><button>四足奔跑</button><button>发神经</button></nav><div id="coats"><button class="on"><i></i>陳皮</button><button><i></i>哆啦A夢</button><button><i></i>喪彪</button></div></header>
 <nav id="steps" hidden><strong>直立步态</strong><button><span>01</span>修改前</button><button><span>02</span>上版修正</button><button class="on"><span>03</span>昂首大步</button></nav><div id="msg">加载模型中…</div>
-<aside id="eye"><div id="coats"><button class="on"><i></i>陳皮</button><button><i></i>哆啦A夢</button><button><i></i>喪彪</button></div><button class="on" id="travel">点击行走 · 开</button><button id="home">回到中心</button><button id="follow" class="on">联动跟随 · 开</button><button id="zoom">眼部特写</button><details><summary>左右眼微调</summary><div id="adjust"><label>左眼 · 水平<input type="range" id="eye0" min="-100" max="100" value="0"></label><label>左眼 · 垂直<input type="range" id="eye1" min="-100" max="100" value="0"></label><label>右眼 · 水平<input type="range" id="eye2" min="-100" max="100" value="0"></label><label>右眼 · 垂直<input type="range" id="eye3" min="-100" max="100" value="0"></label><button id="reset">双眼归零</button></div></details></aside><span id="prev" hidden>历史版本 · 无独立眼骨</span><footer><div class="sub"><span id="legend">四足行走 · 30 帧</span><span class="hint">移动看向 · 单击前往 · 右键拖动旋转</span><nav id="views"><button class="on">斜视</button><button>侧面</button><button>正面</button><button>俯视</button></nav></div>
-</footer><script src="./assets/app-e3bee2ec7e.js"></script><a class="exit-mark" href="../" aria-label="synth" draggable="false"><img src="../assets/exit-right.svg" alt="" draggable="false"><span aria-hidden="true"><svg viewBox="0 0 120 60" preserveAspectRatio="none"><defs><mask id="synth-cut" mask-type="luminance"><rect width="120" height="60" fill="white"/><text x="2" y="50" textLength="94" lengthAdjust="spacingAndGlyphs" fill="black">SYNTH</text></mask></defs><rect width="120" height="60" fill="black" mask="url(#synth-cut)"/></svg></span></a><script src="../assets/exit-tap.js"></script><script src="../assets/synth-exit.js"></script>
+<aside id="eye"><button class="on" id="travel">点击行走 · 开</button><button id="home">回到中心</button><button id="follow" class="on">联动跟随 · 开</button><button id="zoom">眼部特写</button></aside><span id="prev" hidden>历史版本 · 无独立眼骨</span><nav id="modes"><button class="on">模型</button><button>叠加</button><button>骨架</button><button>网格</button></nav><footer><div class="sub"><span id="legend">四足行走 · 30 帧</span><span class="hint">移动看向 · 单击前往 · 右键拖动旋转</span><nav id="views"><button class="on">斜视</button><button>侧面</button><button>正面</button><button>俯视</button></nav></div>
+</footer><script src="./assets/app-e3bee2ec7e.js?v=75-cat"></script><a class="exit-mark" href="../" aria-label="synth" draggable="false"><img src="../assets/exit-right.svg" alt="" draggable="false"><span aria-hidden="true"><svg viewBox="0 0 120 60" preserveAspectRatio="none"><defs><mask id="synth-cut" mask-type="luminance"><rect width="120" height="60" fill="white"/><text x="2" y="50" textLength="94" lengthAdjust="spacingAndGlyphs" fill="black">SYNTH</text></mask></defs><rect width="120" height="60" fill="black" mask="url(#synth-cut)"/></svg></span></a><script src="../assets/exit-tap.js"></script><script src="../assets/synth-exit.js"></script>
 </html>
