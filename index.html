@@ -38,19 +38,68 @@ header h1:is(:hover,:focus-visible)+.tagline{clip-path:inset(0);opacity:1;transf
 }
 </style><body><script>
 const white=Number(new URLSearchParams(location.search).get('white'))
-if(white){
- history.replaceState(null,'',location.pathname)
- document.body.style.animationDelay=Math.max(0,500-(Date.now()-white))+'ms'
-}
-if(white||new URLSearchParams(location.search).get('from')==='portal'){
- document.body.classList.add('via-portal')
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   document.body.classList.add('arriving')
-   setTimeout(()=>document.body.classList.replace('arriving','reveal'),8000)
- }
-}
+if(white)history.replaceState(null,'',location.pathname)
 </script><header><h1 tabindex="0">synth</h1><span class="tagline">Digital synthesis &amp; experimentation</span></header><main>
-<nav><a href="./location/" draggable="false"><canvas id="earth"></canvas><span><b>Location</b></span></a><a href="./cybercat/" draggable="false"><canvas id="cat"></canvas><span><b>CyberCat</b></span></a></nav></main><a class="exit-mark" href="../Portal/" aria-label="Portal" draggable="false"><img src="assets/exit-right.svg" alt="" draggable="false"><span aria-hidden="true"><svg viewBox="0 0 120 60" preserveAspectRatio="none"><defs><mask id="portal-cut" mask-type="luminance"><rect width="120" height="60" fill="white"/><text x="1" y="50" textLength="104" lengthAdjust="spacingAndGlyphs" fill="black">PORTAL</text></mask></defs><rect width="120" height="60" fill="#1a814c" mask="url(#portal-cut)"/></svg></span></a><script src="preview.js"></script></html>
+<nav><a href="./location/" draggable="false"><canvas id="earth"></canvas><span><b>Location</b></span></a><a href="./cybercat/" draggable="false"><canvas id="cat"></canvas><span><b>CyberCat</b></span></a></nav></main><a class="exit-mark" href="../Portal/" aria-label="Portal" draggable="false"><img src="assets/exit-right.svg" alt="" draggable="false"><span aria-hidden="true"><svg viewBox="0 0 120 60" preserveAspectRatio="none"><defs><mask id="portal-cut" mask-type="luminance"><rect width="120" height="60" fill="white"/><text x="1" y="50" textLength="104" lengthAdjust="spacingAndGlyphs" fill="black">PORTAL</text></mask></defs><rect width="120" height="60" fill="#1a814c" mask="url(#portal-cut)"/></svg></span></a><div id="synth-progress" role="progressbar" aria-label="synth" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="position:fixed;inset:0;display:grid;place-items:center;background:white;z-index:2147483647;color:#555;font:14px Code,monospace">0%</div>
+<script>
+(()=>{
+ const panel=document.getElementById('synth-progress')
+ const src='preview.js'
+ const painted=new Set()
+ let progress=0
+ function update(value){
+   progress=Math.max(progress,Math.floor(value))
+   panel.textContent=progress+'%'
+   panel.setAttribute('aria-valuenow',progress)
+ }
+ function script(url){
+   return new Promise((resolve,reject)=>{
+     const el=document.createElement('script')
+     el.onload=resolve;el.onerror=reject;el.src=url;document.body.append(el)
+   })
+ }
+ async function load(){
+   if(location.protocol==='file:')return script(src)
+   const response=await fetch(src)
+   if(!response.ok||!response.body)throw Error('bundle unavailable')
+   const reader=response.body.getReader(),chunks=[]
+   let bytes=0
+   // Transfer of the bundled models accounts for 80%, each painted model for 10%.
+   const size=Number(response.headers.get('X-Decoded-Content-Length'))||9741884
+   for(;;){
+     const {value,done}=await reader.read()
+     if(done)break
+     chunks.push(value);bytes+=value.byteLength
+     update(Math.min(79,80*bytes/size))
+   }
+   update(80)
+   const url=URL.createObjectURL(new Blob(chunks,{type:'text/javascript'}))
+   try{await script(url)}finally{URL.revokeObjectURL(url)}
+ }
+ function paintedModel(e){
+   painted.add(e.detail)
+   update(80+10*painted.size)
+   if(painted.size!==2)return
+   window.removeEventListener('painted-model',paintedModel)
+   setTimeout(()=>{
+     panel.textContent=''
+     panel.style.pointerEvents='none'
+     const duration=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1000
+     panel.animate([{opacity:1},{opacity:0}],{duration,easing:'ease-in-out',fill:'both'}).finished.then(()=>panel.remove())
+   },Math.max(110,white?500-(Date.now()-white):0))
+ }
+ window.addEventListener('painted-model',paintedModel)
+ function retry(){
+   panel.textContent='↻'
+   panel.setAttribute('role','button')
+   panel.setAttribute('aria-label','Retry')
+   panel.tabIndex=0
+   panel.onclick=()=>location.reload()
+   panel.onkeydown=e=>{if(e.key==='Enter')location.reload()}
+ }
+ load().catch(()=>script(src)).then(()=>setTimeout(()=>{if(painted.size<2)retry()},15000),retry)
+})()
+</script></html>
 
 
 
